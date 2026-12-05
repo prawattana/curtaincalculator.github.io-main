@@ -2049,7 +2049,7 @@ delete st._sheerDetail;
       st._railDetail = {
         label: rname,
         line:  `${rw} = ${rq} ชุด ${fmt(st.rail)} บาท`,
-        amt: Math.round(st.rail),
+        amt: st.rail,
       };
       hasRail = true;
     }
@@ -2068,7 +2068,7 @@ if(mode){
       st._opaqueDetail = {
         label: oname,
         line:  `${ow}*${hText} = ${oq} ผืน ${fmt(st.opaque)} บาท`,
-        amt: Math.round(st.opaque),
+        amt: st.opaque,
       };
       hasOpaque = true;
     }
@@ -2092,7 +2092,7 @@ if(mode){
 st._sheerDetail = {
   label: sname,
   line: `${sw}*${hText} = ${sq} ผืน ${fmt(st.sheer)} บาท`,
-  amt: Math.round(st.sheer),
+  amt: st.sheer,
 };
 
 hasSheer = true;
@@ -2103,7 +2103,7 @@ hasSheer = true;
       const w = fmtSize(toNum($(`#wb-w-${id}`)?.value), $(`#wb-w-${id}`));
       const h = fmtSize(toNum($(`#wb-h-${id}`)?.value), $(`#wb-h-${id}`));
       const q = Math.max(1, toNum($(`#wb-q-${id}`)?.value, 1));
-      blindsAgg.WOOD.entries.push({ id, noVal: $(`#wb-valance-${id}`)?.checked === false, line: `${w}*${h} = ${q} ชุด ${fmt(st.wood)} บาท`, amt: Math.round(st.wood) });
+      blindsAgg.WOOD.entries.push({ id, noVal: $(`#wb-valance-${id}`)?.checked === false, line: `${w}*${h} = ${q} ชุด ${fmt(st.wood)} บาท`, amt: st.wood });
       blindsAgg.WOOD.total += st.wood;
     }
     // 5) มู่ลี่อลูมิเนียม → กรู๊ป
@@ -2111,14 +2111,14 @@ hasSheer = true;
       const w = fmtSize(toNum($(`#alu-w-${id}`)?.value), $(`#alu-w-${id}`));
       const h = fmtSize(toNum($(`#alu-h-${id}`)?.value), $(`#alu-h-${id}`));
       const q = Math.max(1, toNum($(`#alu-q-${id}`)?.value, 1));
-      blindsAgg.KDN.entries.push({ id, noVal: $(`#alu-valance-${id}`)?.checked === false, line: `${w}*${h} = ${q} ชุด ${fmt(st.kdn)} บาท`, amt: Math.round(st.kdn) });
+      blindsAgg.KDN.entries.push({ id, noVal: $(`#alu-valance-${id}`)?.checked === false, line: `${w}*${h} = ${q} ชุด ${fmt(st.kdn)} บาท`, amt: st.kdn });
       blindsAgg.KDN.total += st.kdn;
     }
     if (st.kacee > 0) {
       const w = fmtSize(toNum($(`#alu-w-${id}`)?.value), $(`#alu-w-${id}`));
       const h = fmtSize(toNum($(`#alu-h-${id}`)?.value), $(`#alu-h-${id}`));
       const q = Math.max(1, toNum($(`#alu-q-${id}`)?.value, 1));
-      blindsAgg.KACEE.entries.push({ id, noVal: $(`#alu-valance-${id}`)?.checked === false, line: `${w}*${h} = ${q} ชุด ${fmt(st.kacee)} บาท`, amt: Math.round(st.kacee) });
+      blindsAgg.KACEE.entries.push({ id, noVal: $(`#alu-valance-${id}`)?.checked === false, line: `${w}*${h} = ${q} ชุด ${fmt(st.kacee)} บาท`, amt: st.kacee });
       blindsAgg.KACEE.total += st.kacee;
     }
 
@@ -2130,7 +2130,7 @@ hasSheer = true;
       const q = Math.max(1, toNum($(`#roman-q-${id}`)?.value, 1));
       const fabric = $(`#roman-fabric-${id}`)?.value || 'Dimout';
       if (!romanAgg[fabric]) romanAgg[fabric] = { label: `ม่านพับ (${fabric})`, entries: [], total: 0 };
-      romanAgg[fabric].entries.push({ id, line: `${w}*${hText} = ${q} ชุด ${fmt(st.roman)} บาท`, amt: Math.round(st.roman) });
+      romanAgg[fabric].entries.push({ id, line: `${w}*${hText} = ${q} ชุด ${fmt(st.roman)} บาท`, amt: st.roman });
       romanAgg[fabric].total += st.roman;
     }
 
@@ -2157,7 +2157,7 @@ if (st.roller > 0) {
     id,
     noVal: $(`#roller-valance-${id}`)?.checked === false,
     line: `${w}*${h} = ${q} ชุด ${fmt(st.rollerGuide ? st.rollerBase : st.roller)} บาท${st.rollerGuide || ''}`,
-    amt: Math.round(st.roller)
+    amt: st.roller
   });
 
   blindsAgg[key].total += st.roller;
@@ -2194,7 +2194,7 @@ const typeText =
 blindsAgg[key].entries.push({
   id,
   line:`${w}*${h} = ${q} ชุด ${fmt(st.mosq)} บาท (${typeText})`,
-  amt: Math.round(st.mosq)
+  amt: st.mosq
 });
 
   blindsAgg[key].total+=st.mosq;
@@ -2224,7 +2224,7 @@ if (st.honey > 0){
   blindsAgg[key].entries.push({
     id,
     line:`${w}*${h} = ${fmt(st.honey)} บาท (${typeText}${diy ? ' · DIY หักมุม' : ''})`,
-    amt: Math.round(st.honey)
+    amt: st.honey
   });
 
   blindsAgg[key].total+=st.honey;
@@ -2248,7 +2248,7 @@ if (st.rgnet > 0){
   blindsAgg.RGNET.entries.push({
     id,
     line:`${w}*${h} = ${fmt(st.rgnet)} บาท (${typeText})`,
-    amt: Math.round(st.rgnet)
+    amt: st.rgnet
   });
 
   blindsAgg.RGNET.total+=st.rgnet;
@@ -2268,7 +2268,7 @@ if (st.magnet > 0){
   blindsAgg.MAGNET.entries.push({
     id,
     line:`${w}*${h} = ${q} ชุด ${fmt(st.magnet)} บาท`,
-    amt: Math.round(st.magnet)
+    amt: st.magnet
   });
 
   blindsAgg.MAGNET.total+=st.magnet;
@@ -2293,7 +2293,7 @@ if (st.framenet > 0){
   blindsAgg[key].entries.push({
     id,
     line:`${w}*${h} = ${q} ชุด ${fmt(st.framenet)} บาท${cat ? ' (มุ้งกันแมว)' : ''}`,
-    amt: Math.round(st.framenet)
+    amt: st.framenet
   });
 
   blindsAgg[key].total+=st.framenet;
@@ -2315,7 +2315,7 @@ if (st.valance > 0){
   blindsAgg.VALANCE.entries.push({
     id,
     line:`${w} ม. = ${q} ชุด ${fmt(st.valance)} บาท (${typeText})`,
-    amt: Math.round(st.valance)
+    amt: st.valance
   });
 
   blindsAgg.VALANCE.total+=st.valance;
