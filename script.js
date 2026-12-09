@@ -495,7 +495,7 @@ function addItem(){
     let unit = sqyd*(direct ? 1290 : 1490); // Shopee&TikTok 1490 / สั่งตรง 1290 (7พ.ย.69)
     const total = unit*q;
     $(`#wb-price-${id}`).textContent = fmt(total) + ' บาท';
-    items.get(id).wood = total;
+    items.get(id).wood = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
   }
   setTimeout(() => {
     bindAuto($(`#wb-ch-${id}`), recalcWood);
@@ -585,7 +585,7 @@ function addItem(){
   $(`#alu-price-${id}`).textContent = fmt(total) + ' บาท';
 
   const st = items.get(id);
-  if (model==='KDN'){ st.kdn = total; st.kacee = 0; } else { st.kacee = total; st.kdn = 0; }
+  if (model==='KDN'){ st.kdn = Math.round(total); st.kacee = 0; } else { st.kacee = Math.round(total); st.kdn = 0; }
 }
 
   setTimeout(() => {
@@ -633,7 +633,7 @@ function addItem(){
     if (norail) perSet = Math.max(0, perSet - 150);
     const total = perSet*q;
     $(`#roman-price-${id}`).textContent = fmt(total) + ' บาท';
-    items.get(id).roman = total;
+    items.get(id).roman = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
   }
   setTimeout(() => {
     bindAuto($(`#roman-fabric-${id}`), recalcRoman);
@@ -717,13 +717,13 @@ const type = combo.split('|')[1]; // รหัสชนิด เช่น SUN5 
   // รางไกด์ (7พ.ย.69): ข้าง 288/ม. × สูง × ฝั่ง × ชุด · กลาง 540/ม. × สูง × ชิ้น
   const gSide = toNum($(`#roller-gside-${id}`)?.value, 0);
   const gMid  = Math.max(0, toNum($(`#roller-gmid-${id}`)?.value, 0));
-  const sideAmt = 288 * h * gSide * q;
-  const midAmt  = 540 * h * gMid;
+  const sideAmt = Math.round(288 * h * gSide * q);
+  const midAmt  = Math.round(540 * h * gMid);
   const gParts = [];
   if (sideAmt > 0) gParts.push(`ไกด์ข้าง ${gSide} ฝั่ง${q>1?` × ${q} ชุด`:''} ${fmt(sideAmt)} บาท`);
   if (midAmt > 0)  gParts.push(`ไกด์กลาง ${gMid} ชิ้น ${fmt(midAmt)} บาท`);
 
-  const base = unitPrice * q;
+  const base = Math.round(unitPrice * q);
   const total = base + sideAmt + midAmt;
   // แยกราคาม่านกับรางไกด์ก่อน แล้วค่อยรวม (user ขอ 26พ.ย.69)
   items.get(id).rollerBase = base;
@@ -740,7 +740,7 @@ const type = combo.split('|')[1]; // รหัสชนิด เช่น SUN5 
 รวม ${fmt(total)} บาท`
     : fmt(total) + ' บาท';
 
-  items.get(id).roller = total;
+  items.get(id).roller = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 }
 
 setTimeout(()=>{
@@ -832,7 +832,7 @@ const total = area*price*q;
 
 $(`#mosq-price-${id}`).textContent = fmt(total)+' บาท';
 
-items.get(id).mosq = total;
+items.get(id).mosq = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
 }
@@ -918,7 +918,7 @@ const total = area*rate + (diy ? 1000 : 0);
 
 $(`#honey-price-${id}`).textContent = fmt(total)+' บาท';
 
-items.get(id).honey = total;
+items.get(id).honey = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
 }
@@ -985,7 +985,7 @@ const total = area*rate;
 
 $(`#rgnet-price-${id}`).textContent = fmt(total)+' บาท';
 
-items.get(id).rgnet = total;
+items.get(id).rgnet = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
 }
@@ -1043,7 +1043,7 @@ const total = area*1100*q;
 
 $(`#magnet-price-${id}`).textContent = fmt(total)+' บาท';
 
-items.get(id).magnet = total;
+items.get(id).magnet = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
 }
@@ -1106,7 +1106,7 @@ const total = (perimeter * 370 + (cat ? 1200 : 0)) * q;
 
 $(`#framenet-price-${id}`).textContent = fmt(total)+' บาท';
 
-items.get(id).framenet = total;
+items.get(id).framenet = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
 }
@@ -1171,7 +1171,7 @@ const total = rate*len*q;
 
 $(`#valance-price-${id}`).textContent = fmt(total)+' บาท';
 
-items.get(id).valance = total;
+items.get(id).valance = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
 }
@@ -1252,7 +1252,7 @@ function rowRail(id){
     if (!r || !w) { $(`#rp-${id}`).textContent = ''; items.get(id).rail = 0; return; }
     const val = r.price * w * q;
     $(`#rp-${id}`).textContent = fmt(val) + ' บาท';
-    items.get(id).rail = val;
+    items.get(id).rail = Math.round(val);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
   }
 
   right.append(selGrp, widthGrp, qtyGrp, price);
@@ -1425,7 +1425,7 @@ ctype
 
 $(`#oprice-${id}`).textContent = fmt(val) + ' บาท';
 
-items.get(id).opaque = val;
+items.get(id).opaque = Math.round(val);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize(); 
 
@@ -1583,7 +1583,7 @@ curtainType
 }
 
 $(`#sprice-${id}`).textContent = fmt(val) + ' บาท';
-items.get(id).sheer = val;
+items.get(id).sheer = Math.round(val);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
   }
@@ -1755,7 +1755,7 @@ function recalcHookRing(id){
 
   const price = totalWidth * 30;
 
-  st.hookRing = price;
+  st.hookRing = Math.round(price);
 
   autoSummarize();
 }
