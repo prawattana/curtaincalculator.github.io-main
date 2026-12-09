@@ -50,7 +50,11 @@ async function loadPrice() {
 const $  = (sel, root=document) => root.querySelector(sel);
 const el = (tag, attrs={}) => Object.assign(document.createElement(tag), attrs);
 
-const fmt = (n) => Number(n || 0).toLocaleString('th-TH', { maximumFractionDigits: 0 });
+// ตัดเศษทศนิยมเพี้ยนของคอมพิวเตอร์ก่อนปัด (user 9ธ.ค.69) — เช่น 150×0.41 ได้ 61.49999999999999 แทน 61.5 → เดิมปัดลงเป็น 61 ที่ถูกคือ 62
+const clean = (n) => Number(Number(n || 0).toFixed(6));
+const roundBaht = (n) => Math.round(clean(n));            // ปัดบาทเต็ม .5 ขึ้น
+const ceilClean = (n) => Math.ceil(clean(n));             // ปัดขึ้น (หลา/ชิ้นผ้า) — 3 ชิ้น×(สูง 1.8+0.3)÷0.9 = 7 พอดี แต่คอมได้ 7.0000000001 เดิมปัดเป็น 8
+const fmt = (n) => clean(n).toLocaleString('th-TH', { maximumFractionDigits: 0 });
 
 /** แสดงตัวเลขขนาด:
  * - ถ้าผู้ใช้พิมพ์ทศนิยม >= 3 ตำแหน่ง → แสดงเท่าที่พิมพ์ (สูงสุด 3)
@@ -156,7 +160,7 @@ else if(realWidth <= fabricWidth){
 pieces = 1;
 }
 else{
-pieces = Math.ceil(realWidth / fabricWidth);
+pieces = ceilClean(realWidth / fabricWidth);
 }
 
 // ความสูงผ้า
@@ -166,7 +170,7 @@ const fabricHeight = height + 0.3;
 const totalMeter = pieces * fabricHeight;
 
 // แปลงหลา
-const yards = Math.ceil(totalMeter / 0.9);
+const yards = ceilClean(totalMeter / 0.9);
 
 // ต้นทุนผ้า
 const fabricCost = yards * pricePerYard;
@@ -495,7 +499,7 @@ function addItem(){
     let unit = sqyd*(direct ? 1290 : 1490); // Shopee&TikTok 1490 / สั่งตรง 1290 (7พ.ย.69)
     const total = unit*q;
     $(`#wb-price-${id}`).textContent = fmt(total) + ' บาท';
-    items.get(id).wood = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
+    items.get(id).wood = roundBaht(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
   }
   setTimeout(() => {
     bindAuto($(`#wb-ch-${id}`), recalcWood);
@@ -585,7 +589,7 @@ function addItem(){
   $(`#alu-price-${id}`).textContent = fmt(total) + ' บาท';
 
   const st = items.get(id);
-  if (model==='KDN'){ st.kdn = Math.round(total); st.kacee = 0; } else { st.kacee = Math.round(total); st.kdn = 0; }
+  if (model==='KDN'){ st.kdn = roundBaht(total); st.kacee = 0; } else { st.kacee = roundBaht(total); st.kdn = 0; }
 }
 
   setTimeout(() => {
@@ -633,7 +637,7 @@ function addItem(){
     if (norail) perSet = Math.max(0, perSet - 150);
     const total = perSet*q;
     $(`#roman-price-${id}`).textContent = fmt(total) + ' บาท';
-    items.get(id).roman = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
+    items.get(id).roman = roundBaht(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
   }
   setTimeout(() => {
     bindAuto($(`#roman-fabric-${id}`), recalcRoman);
@@ -717,13 +721,13 @@ const type = combo.split('|')[1]; // รหัสชนิด เช่น SUN5 
   // รางไกด์ (7พ.ย.69): ข้าง 288/ม. × สูง × ฝั่ง × ชุด · กลาง 540/ม. × สูง × ชิ้น
   const gSide = toNum($(`#roller-gside-${id}`)?.value, 0);
   const gMid  = Math.max(0, toNum($(`#roller-gmid-${id}`)?.value, 0));
-  const sideAmt = Math.round(288 * h * gSide * q);
-  const midAmt  = Math.round(540 * h * gMid);
+  const sideAmt = roundBaht(288 * h * gSide * q);
+  const midAmt  = roundBaht(540 * h * gMid);
   const gParts = [];
   if (sideAmt > 0) gParts.push(`ไกด์ข้าง ${gSide} ฝั่ง${q>1?` × ${q} ชุด`:''} ${fmt(sideAmt)} บาท`);
   if (midAmt > 0)  gParts.push(`ไกด์กลาง ${gMid} ชิ้น ${fmt(midAmt)} บาท`);
 
-  const base = Math.round(unitPrice * q);
+  const base = roundBaht(unitPrice * q);
   const total = base + sideAmt + midAmt;
   // แยกราคาม่านกับรางไกด์ก่อน แล้วค่อยรวม (user ขอ 26พ.ย.69)
   items.get(id).rollerBase = base;
@@ -740,7 +744,7 @@ const type = combo.split('|')[1]; // รหัสชนิด เช่น SUN5 
 รวม ${fmt(total)} บาท`
     : fmt(total) + ' บาท';
 
-  items.get(id).roller = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
+  items.get(id).roller = roundBaht(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 }
 
 setTimeout(()=>{
@@ -832,7 +836,7 @@ const total = area*price*q;
 
 $(`#mosq-price-${id}`).textContent = fmt(total)+' บาท';
 
-items.get(id).mosq = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
+items.get(id).mosq = roundBaht(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
 }
@@ -918,7 +922,7 @@ const total = area*rate + (diy ? 1000 : 0);
 
 $(`#honey-price-${id}`).textContent = fmt(total)+' บาท';
 
-items.get(id).honey = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
+items.get(id).honey = roundBaht(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
 }
@@ -985,7 +989,7 @@ const total = area*rate;
 
 $(`#rgnet-price-${id}`).textContent = fmt(total)+' บาท';
 
-items.get(id).rgnet = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
+items.get(id).rgnet = roundBaht(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
 }
@@ -1043,7 +1047,7 @@ const total = area*1100*q;
 
 $(`#magnet-price-${id}`).textContent = fmt(total)+' บาท';
 
-items.get(id).magnet = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
+items.get(id).magnet = roundBaht(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
 }
@@ -1106,7 +1110,7 @@ const total = (perimeter * 370 + (cat ? 1200 : 0)) * q;
 
 $(`#framenet-price-${id}`).textContent = fmt(total)+' บาท';
 
-items.get(id).framenet = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
+items.get(id).framenet = roundBaht(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
 }
@@ -1171,7 +1175,7 @@ const total = rate*len*q;
 
 $(`#valance-price-${id}`).textContent = fmt(total)+' บาท';
 
-items.get(id).valance = Math.round(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
+items.get(id).valance = roundBaht(total);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
 }
@@ -1252,7 +1256,7 @@ function rowRail(id){
     if (!r || !w) { $(`#rp-${id}`).textContent = ''; items.get(id).rail = 0; return; }
     const val = r.price * w * q;
     $(`#rp-${id}`).textContent = fmt(val) + ' บาท';
-    items.get(id).rail = Math.round(val);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
+    items.get(id).rail = roundBaht(val);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
   }
 
   right.append(selGrp, widthGrp, qtyGrp, price);
@@ -1425,7 +1429,7 @@ ctype
 
 $(`#oprice-${id}`).textContent = fmt(val) + ' บาท';
 
-items.get(id).opaque = Math.round(val);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
+items.get(id).opaque = roundBaht(val);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize(); 
 
@@ -1583,7 +1587,7 @@ curtainType
 }
 
 $(`#sprice-${id}`).textContent = fmt(val) + ' บาท';
-items.get(id).sheer = Math.round(val);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
+items.get(id).sheer = roundBaht(val);   // ปัดบาทเต็มทีละรายการก่อนรวม (user 9ธ.ค.69)
 
 autoSummarize();
   }
@@ -1755,7 +1759,7 @@ function recalcHookRing(id){
 
   const price = totalWidth * 30;
 
-  st.hookRing = Math.round(price);
+  st.hookRing = roundBaht(price);
 
   autoSummarize();
 }
