@@ -1820,26 +1820,32 @@ function attachHeightButtonWave(id) {
   // ✅ ใช้ grid เหมือนม่านจีบ
   const wrap = document.createElement('div');
   wrap.style.display = 'grid';
-  wrap.style.gridTemplateColumns = '1fr 1fr';
+  wrap.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))';
   wrap.style.gap = '6px';
   wrap.style.marginTop = '6px';
 
-  function makeBtn(text, reduce){
+  function makeBtn(text, reduce, note){
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'hook-btn';
+    btn.style.cssText = 'margin:0;height:auto;padding:5px 6px;flex-direction:column;gap:1px;line-height:1.3;font-size:11.5px;text-align:center;white-space:normal';
     btn.textContent = text;
+    const n = document.createElement('span');
+    n.textContent = note;
+    n.style.cssText = 'color:#e53935;font-size:10px;font-weight:400;opacity:.9';
+    btn.appendChild(n);
     btn.onclick = () => adjustHeightBy(id, reduce);
     return btn;
   }
 
+  const lab = document.createElement('div');
+  lab.textContent = 'สูงเต็ม';
+  lab.style.cssText = 'grid-column:1/-1;font-size:11px;color:var(--ink-3);margin-bottom:-2px';
   wrap.append(
-    makeBtn('ติดเพดาน', 0.055),
-    makeBtn('ติดเพดาน(ใช้ลิ้นราง)', 0.045),
-    makeBtn('ติดผนัง·ชิดพื้น', 0.055),
-    makeBtn('ติดผนัง·ห่างพื้น', 0.06),
-    makeBtn('ติดฝ้า·ชิดพื้น', 0.045),
-    makeBtn('ติดฝ้า·ห่างพื้น', 0.05)
+    lab,
+    makeBtn('ประตู (ติดทั้งขา)', 0.055, 'ลบ 5.5 · ลอยจากพื้น 1.5cm'),
+    makeBtn('หน้าต่างห่างพื้น (ติดทั้งขา)', 0.06, 'ลบ 6 · ลอยจากพื้น 2cm'),
+    makeBtn('กั้นห้อง/ไม่มีที่ใส่ขา (ติดแค่ลิ้น)', 0.045, 'ลบ 4.5 · ลอยจากพื้น 1.5cm')
   );
 
   hEl.insertAdjacentElement('afterend', wrap);
