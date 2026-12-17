@@ -4,7 +4,7 @@
    ไฟล์ไหนเปลี่ยน (มี push ใหม่) → ขึ้นแถบให้กดอัปเดต · ไม่ต้องเปลี่ยนเลขเวอร์ชันเองตอน push
    ดูหน้าตาแถบโดยไม่ต้องรอ push: เปิดหน้าด้วย ?demoUpdate=1 */
 (function () {
-  const FILES = ['Index.html', 'script.js', 'styles.css', 'priceData.json', 'blindsData.json', 'kaceeModels.json',
+  const FILES = ['Index.html', 'script.js', 'styles.css', 'priceData.json', 'serviceFees.json', 'service-fee.js', 'blindsData.json', 'kaceeModels.json',
                  'history.js', 'warnings.js', 'custom-select.js', 'update-check.js'];
   const CHECK_MS = 5 * 60 * 1000;
 
